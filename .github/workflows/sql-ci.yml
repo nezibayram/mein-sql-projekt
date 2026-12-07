@@ -27,7 +27,7 @@ jobs:
           pip install sqlfluff
           sqlfluff lint migrations/ repeatable/ seeds/
 
-      - name: Migrationen, Views & Seeds testen
+      - name: Migrationen, Views, Seeds & Tests ausführen
         run: |
           docker run --rm --network host \
             -v ${{ github.workspace }}/migrations:/flyway/sql/migrations \
@@ -39,3 +39,5 @@ jobs:
             migrate
           docker run --rm -i --network host mysql:8.4 \
             mysql -h 127.0.0.1 -u root -prootpassword testdb < seeds/dev_seed.sql
+          docker run --rm -i --network host mysql:8.4 \
+            mysql -h 127.0.0.1 -u root -prootpassword testdb < tests/test_schema.sql
