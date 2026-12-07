@@ -1,0 +1,39 @@
+name: MySQL CI
+
+on: [push, pull_request]
+
+jobs:
+  lint-and-migrate:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: rootpassword
+          MYSQL_DATABASE: testdb
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SQL Linting mit SQLFluff
+        run: |
+          pip install sqlfluff
+          sqlfluff lint migrations/ seeds/ --dialect mysql
+
+      - name: Migrationen & Seeds testen
+        run: |
+          docker run --rm --network host \
+            -v ${{ github.workspace }}/migrations:/flyway/sql \
+            flyway/flyway:latest \
+            -url=jdbc:mysql://127.0.0.1:3306/testdb?allowPublicKeyRetrieval=true&useSSL=false \
+            -user=root \
+            -password=rootpassword \
+            migrate
+          mysql -h 127.0.0.1 -u root -prootpassword testdb < seeds/dev_seed.sql
