@@ -32,7 +32,7 @@ jobs:
           docker run --rm --network host \
             -v ${{ github.workspace }}/migrations:/flyway/sql \
             flyway/flyway:latest \
-            -url=jdbc:mysql://127.0.0.1:3306/testdb?allowPublicKeyRetrieval=true&useSSL=false \
+            -url="jdbc:mysql://127.0.0.1:3306/testdb?allowPublicKeyRetrieval=true&useSSL=false" \
             -user=root \
             -password=rootpassword \
             migrate
