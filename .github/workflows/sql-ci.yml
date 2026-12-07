@@ -25,12 +25,13 @@ jobs:
       - name: SQL Linting mit SQLFluff
         run: |
           pip install sqlfluff
-          sqlfluff lint migrations/ seeds/
+          sqlfluff lint migrations/ repeatable/ seeds/
 
-      - name: Migrationen & Seeds testen
+      - name: Migrationen, Views & Seeds testen
         run: |
           docker run --rm --network host \
-            -v ${{ github.workspace }}/migrations:/flyway/sql \
+            -v ${{ github.workspace }}/migrations:/flyway/sql/migrations \
+            -v ${{ github.workspace }}/repeatable:/flyway/sql/repeatable \
             flyway/flyway:latest \
             -url="jdbc:mysql://127.0.0.1:3306/testdb?allowPublicKeyRetrieval=true&useSSL=false" \
             -user=root \
