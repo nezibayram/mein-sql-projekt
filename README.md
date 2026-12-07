@@ -1,6 +1,6 @@
 # E-Commerce SQL Data Warehouse & Schema Project
 
-[![MySQL CI](https://github.com/nezibayram/mein-sql-projekt/blob/main/.github/workflows/sql-ci.yml)](https://github.com/nezibayram/mein-sql-projekt/blob/main/.github/workflows/sql-ci.yml)
+[![MySQL CI](https://https://github.com/badge.svg)](https://https://github.com)
 
 Versioniertes MySQL-Datenbankprojekt mit **Flyway-Migrationen**, analytischen **Reporting-Views**, automatisierten **SQL-Assertions** und einer vollständigen **GitHub Actions CI/CD-Pipeline**.
 
